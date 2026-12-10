@@ -1,6 +1,8 @@
 /* ==========================================================================
-   CampusReserve — Lime Afterdark
-   CSS Phase 1: shared design system, page styling, and theme foundations.
+   CampusReserve - shared CSS foundation
+   Theme tokens, base styles, shared chrome, page introductions, footer, and
+   global responsive/accessibility rules. Reusable card and list components
+   live in css/shared/; page-specific styles live in css/pages/.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -351,6 +353,118 @@ body > nav a[aria-current="page"]::before {
   box-shadow: 0 0 10px var(--accent-glow);
 }
 
+.theme-switcher {
+  display: none;
+  align-items: center;
+  margin-left: 0.15rem;
+  padding-left: 0.35rem;
+  border-left: 1px solid var(--border);
+}
+
+body.theme-js .theme-switcher {
+  display: flex;
+}
+
+.theme-switcher__control {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.35rem;
+  padding: 0.2rem 0.3rem 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--overlay);
+}
+
+.theme-switcher__label {
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.theme-option {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.theme-option__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-option__surface {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    color var(--ease),
+    background-color var(--ease),
+    box-shadow var(--ease);
+}
+
+.theme-option:hover .theme-option__surface {
+  color: var(--text);
+  background: var(--overlay-strong);
+}
+
+.theme-option__input:checked + .theme-option__surface {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 18px var(--accent-glow);
+}
+
+.theme-option__input:focus-visible + .theme-option__surface {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-option__swatch {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
+}
+
+.theme-option__swatch--lime {
+  --swatch: #B7F52A;
+}
+
+.theme-option__swatch--midnight {
+  --swatch: #72B89B;
+}
+
+.theme-option__swatch--coastal {
+  --swatch: #FF705F;
+}
+
+.theme-option__input:checked + .theme-option__surface .theme-option__swatch {
+  box-shadow: 0 0 0 1px var(--accent-contrast);
+}
+
 main {
   width: min(100%, var(--max-width));
   margin-inline: auto;
@@ -402,242 +516,9 @@ main > section > p > a:only-child::after {
   transition: transform var(--ease);
 }
 
-main > section > p + dl,
-main > section > p + ol,
-main > section > p + ul,
-main > section > h2 + dl,
-main > section > h2 + ol,
-main > section > h2 + ul {
-  margin-top: 1.2rem;
-}
 
 /* --------------------------------------------------------------------------
-   5. Homepage hero
-   -------------------------------------------------------------------------- */
-
-body.page-home main > section:first-of-type {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
-  grid-template-areas:
-    "title media"
-    "copy media"
-    "cta media";
-  gap: 0.9rem clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  padding: clamp(1.4rem, 3.5vw, 3rem);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 18% 12%, var(--accent-soft), transparent 38%),
-    linear-gradient(145deg, var(--surface) 0%, var(--bg-secondary) 78%);
-  box-shadow: var(--shadow);
-}
-
-body.page-home main > section:first-of-type::after {
-  content: "";
-  position: absolute;
-  top: -18rem;
-  right: -14rem;
-  z-index: -1;
-  width: 34rem;
-  height: 34rem;
-  border-radius: 50%;
-  background: var(--accent-glow);
-  filter: blur(80px);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-body.page-home main > section:first-of-type > * {
-  position: relative;
-  z-index: 1;
-}
-
-body.page-home main > section:first-of-type h2 {
-  grid-area: title;
-  max-width: 11ch;
-  font-size: clamp(3rem, 7.2vw, 6.3rem);
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-}
-
-body.page-home main > section:first-of-type .hero-accent {
-  color: var(--accent);
-  font-style: italic;
-  font-weight: 500;
-}
-
-body.page-home main > section:first-of-type > p:nth-of-type(1) {
-  grid-area: copy;
-  max-width: 52ch;
-  color: var(--text-secondary);
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-}
-
-body.page-home main > section:first-of-type > p:nth-of-type(2) {
-  grid-area: cta;
-  margin-top: 0.55rem;
-}
-
-body.page-home main > section:first-of-type > p:nth-of-type(2) a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1.25rem;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 10px 30px var(--accent-glow);
-  transition:
-    transform var(--ease),
-    box-shadow var(--ease),
-    background-color var(--ease);
-}
-
-body.page-home main > section:first-of-type > p:nth-of-type(2) a::after {
-  content: "→";
-  font-size: 1.05em;
-  transition: transform var(--ease);
-}
-
-body.page-home main > section:first-of-type > p:nth-of-type(2) a:focus-visible {
-  outline-color: var(--text);
-}
-
-body.page-home main > section:first-of-type figure {
-  grid-area: media;
-  position: relative;
-  align-self: stretch;
-  min-height: 420px;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius-lg) - 0.35rem);
-  background: var(--surface-elevated);
-}
-
-body.page-home main > section:first-of-type figure::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 52%, rgba(8, 9, 8, 0.78) 100%);
-  pointer-events: none;
-}
-
-body.page-home main > section:first-of-type img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 600ms ease;
-}
-
-body.page-home main > section:first-of-type figcaption {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  left: 1rem;
-  z-index: 2;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: rgba(8, 9, 8, 0.62);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  color: var(--text);
-  font-size: 0.76rem;
-}
-
-/* --------------------------------------------------------------------------
-   6. Homepage supporting sections
-   -------------------------------------------------------------------------- */
-
-main > section:has(> article) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-main > section:has(> article) > h2,
-main > section:has(> article) > p {
-  grid-column: 1 / -1;
-}
-
-main > section:has(> article) > article:only-of-type {
-  grid-column: 1 / -1;
-}
-
-body.page-home main > section[aria-labelledby="categories-heading"] > p:last-child,
-body.page-home main > section[aria-labelledby="booking-process-heading"] > p:last-child {
-  margin-top: 1.3rem;
-}
-
-body.page-home main > section[aria-labelledby="categories-heading"] > p:last-child a,
-body.page-home main > section[aria-labelledby="booking-process-heading"] > p:last-child a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition:
-    color var(--ease),
-    border-color var(--ease),
-    background-color var(--ease);
-}
-
-body.page-home main > section[aria-labelledby="categories-heading"] > p:last-child a::after,
-body.page-home main > section[aria-labelledby="booking-process-heading"] > p:last-child a::after {
-  content: "→";
-  transition: transform var(--ease);
-}
-
-body.page-home main > section[aria-labelledby="spaces-heading"] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 1rem;
-}
-
-body.page-home main > section[aria-labelledby="spaces-heading"] > h2,
-body.page-home main > section[aria-labelledby="spaces-heading"] > p {
-  grid-column: 1 / -1;
-}
-
-body.page-home main > section[aria-labelledby="spaces-heading"] figure {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-}
-
-body.page-home main > section[aria-labelledby="spaces-heading"] img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 500ms ease;
-}
-
-body.page-home main > section[aria-labelledby="spaces-heading"] figcaption {
-  padding: 0.75rem 0.9rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-}
-
-/* --------------------------------------------------------------------------
-   7. Page introductions
+   5. Page introductions
    -------------------------------------------------------------------------- */
 
 body:not(.page-home) main > section:first-of-type {
@@ -689,482 +570,7 @@ body:not(.page-home) main > section:first-of-type > p + p {
 }
 
 /* --------------------------------------------------------------------------
-   8. Cards, lists, and descriptive blocks
-   -------------------------------------------------------------------------- */
-
-main > section > article {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.2rem, 2.4vw, 1.55rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: linear-gradient(155deg, var(--surface), var(--bg-secondary));
-  box-shadow: var(--shadow-soft);
-  transition:
-    transform var(--ease),
-    border-color var(--ease),
-    box-shadow var(--ease);
-}
-
-main > section > article::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--ease);
-}
-
-main > section > article > * {
-  position: relative;
-  z-index: 1;
-}
-
-main > section > article h3 {
-  margin-bottom: 0.55rem;
-}
-
-main > section > article p {
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-main > section > article p + p {
-  margin-top: 0.35rem;
-}
-
-main > section > article p > strong:first-child {
-  color: var(--text-secondary);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-main > section > ol {
-  counter-reset: step;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: 1rem;
-}
-
-main > section > ol > li {
-  counter-increment: step;
-  padding: 1.2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-}
-
-main > section > ol > li::before {
-  content: counter(step, decimal-leading-zero);
-  display: block;
-  margin-bottom: 0.9rem;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-}
-
-main > section > ol > li strong {
-  display: block;
-  margin-bottom: 0.3rem;
-}
-
-main > section > ol > li p {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-main > section > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.55rem;
-}
-
-main > section > ul > li {
-  position: relative;
-  padding-left: 1.35rem;
-  color: var(--text-secondary);
-}
-
-main > section > ul > li::before {
-  content: "";
-  position: absolute;
-  top: 0.62em;
-  left: 0;
-  width: 0.38rem;
-  height: 0.38rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent-glow);
-}
-
-main > section > dl {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0.7rem 1.4rem;
-  margin: 0;
-  padding: clamp(1rem, 2.5vw, 1.4rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-}
-
-main > section > dl dt {
-  color: var(--text);
-  font-weight: 700;
-}
-
-main > section > dl dd {
-  color: var(--text-secondary);
-}
-
-/* --------------------------------------------------------------------------
-   9. Booking form
-   -------------------------------------------------------------------------- */
-
-body.page-booking main > form {
-  margin-top: clamp(2rem, 5vw, 4rem);
-  padding: clamp(1.2rem, 3vw, 2.5rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(155deg, var(--surface), var(--bg-secondary));
-  box-shadow: var(--shadow);
-}
-
-body.page-booking form > h2 {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.8rem, 3vw, 2.7rem);
-}
-
-body.page-booking form > p {
-  max-width: 72ch;
-  color: var(--text-secondary);
-}
-
-body.page-booking fieldset {
-  margin: clamp(1.4rem, 3vw, 2rem) 0 0;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--overlay);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 1rem;
-}
-
-body.page-booking legend {
-  padding: 0 0.5rem;
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
-}
-
-body.page-booking fieldset > p {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-body.page-booking fieldset > p[id],
-body.page-booking fieldset > p:has(textarea),
-body.page-booking fieldset > p:has(input[type="checkbox"]) {
-  grid-column: 1 / -1;
-}
-
-body.page-booking fieldset > p[id] {
-  display: block;
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-body.page-booking label {
-  color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-body.page-booking input:not([type="checkbox"]),
-body.page-booking select,
-body.page-booking textarea {
-  width: 100%;
-  min-height: 2.9rem;
-  padding: 0.72rem 0.85rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-secondary);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.92rem;
-  transition:
-    border-color var(--ease),
-    box-shadow var(--ease),
-    background-color var(--ease);
-}
-
-body.page-booking textarea {
-  min-height: 9rem;
-  resize: vertical;
-}
-
-body.page-booking select {
-  padding-right: 2.4rem;
-  appearance: none;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%),
-    linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
-  background-position:
-    calc(100% - 1.1rem) calc(50% - 0.12rem),
-    calc(100% - 0.82rem) calc(50% - 0.12rem);
-  background-size: 0.34rem 0.34rem, 0.34rem 0.34rem;
-  background-repeat: no-repeat;
-  cursor: pointer;
-}
-
-body.page-booking select option {
-  background: var(--bg-secondary);
-  color: var(--text);
-}
-
-body.page-booking input:not([type="checkbox"]):focus,
-body.page-booking select:focus,
-body.page-booking textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  background-color: var(--surface);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-body.page-booking input[type="checkbox"] {
-  width: 1.15rem;
-  height: 1.15rem;
-  margin: 0.2rem 0 0;
-  flex: none;
-  accent-color: var(--accent);
-}
-
-body.page-booking fieldset > p:has(input[type="checkbox"]) {
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 0.65rem;
-}
-
-body.page-booking fieldset > p:has(input[type="checkbox"]) label {
-  color: var(--text-secondary);
-  font-weight: 400;
-  line-height: 1.55;
-}
-
-body.page-booking form > p:has(button) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 1.4rem;
-}
-
-body.page-booking button {
-  min-height: 2.9rem;
-  padding: 0.75rem 1.2rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform var(--ease),
-    background-color var(--ease),
-    border-color var(--ease),
-    color var(--ease),
-    box-shadow var(--ease);
-}
-
-body.page-booking button[type="submit"] {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  box-shadow: 0 10px 26px var(--accent-glow);
-}
-
-body.page-booking button[type="reset"] {
-  border-color: var(--border-strong);
-  background: transparent;
-  color: var(--text);
-}
-
-body.page-booking button:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
-}
-
-body.page-booking form > p:last-of-type {
-  margin-top: 1rem;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-}
-
-/* --------------------------------------------------------------------------
-   10. Tables and status indicators
-   -------------------------------------------------------------------------- */
-
-.table-scroll {
-  width: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
-  -webkit-overflow-scrolling: touch;
-}
-
-table {
-  width: 100%;
-  min-width: 680px;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-
-body.page-availability table {
-  min-width: 720px;
-}
-
-body.page-reservations table {
-  min-width: 900px;
-}
-
-caption {
-  caption-side: top;
-  padding: 0.9rem 1rem 0.6rem;
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-  text-align: left;
-}
-
-thead {
-  background: var(--overlay);
-}
-
-th,
-td {
-  padding: 0.75rem 0.9rem;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-}
-
-thead th {
-  color: var(--text-secondary);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-tbody th {
-  color: var(--text);
-  font-weight: 600;
-}
-
-tbody td {
-  color: var(--text-secondary);
-}
-
-tbody tr {
-  transition: background-color var(--ease);
-}
-
-tbody tr:last-child > * {
-  border-bottom: 0;
-}
-
-body.page-availability tbody td:nth-child(2) {
-  white-space: nowrap;
-}
-
-body.page-availability main > section[aria-labelledby="selected-schedule-heading"] tbody td:nth-child(4),
-body.page-availability main > section[aria-labelledby="overview-schedule-heading"] tbody td:nth-child(2),
-body.page-reservations tbody th[scope="row"] {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-}
-
-.status {
-  font-size: 0.78rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.status::before {
-  display: inline-block;
-  margin-right: 0.45rem;
-  font-size: 0.95em;
-  line-height: 1;
-}
-
-main > section > dl dt.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.82rem;
-}
-
-main > section > dl dt.status::before {
-  margin-right: 0;
-}
-
-.status--available,
-.status--approved {
-  color: var(--accent);
-}
-
-.status--available::before,
-.status--approved::before {
-  content: "✓";
-}
-
-.status--reserved,
-.status--pending {
-  color: var(--warning);
-}
-
-.status--reserved::before,
-.status--pending::before {
-  content: "◷";
-}
-
-.status--unavailable,
-.status--rejected {
-  color: var(--danger);
-}
-
-.status--unavailable::before,
-.status--rejected::before {
-  content: "×";
-}
-
-/* --------------------------------------------------------------------------
-   11. Page-specific refinements
-   -------------------------------------------------------------------------- */
-
-body.page-facilities a[href="availability.html"] {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-/* --------------------------------------------------------------------------
-   12. Footer
+   6. Footer
    -------------------------------------------------------------------------- */
 
 body > footer {
@@ -1189,90 +595,36 @@ body > footer strong {
 }
 
 /* --------------------------------------------------------------------------
-   13. Hover interactions
+   7. Shared hover interactions
    -------------------------------------------------------------------------- */
 
 @media (hover: hover) and (pointer: fine) {
-  main > section > article:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-strong);
-    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.3);
-  }
-
-  main > section > article:hover::before {
-    opacity: 1;
-  }
-
-  body.page-home main > section:first-of-type > p:nth-of-type(2) a:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 36px var(--accent-glow);
-  }
-
-  body.page-home main > section:first-of-type > p:nth-of-type(2) a:hover::after {
-    transform: translateX(0.2rem);
-  }
-
-  body.page-home main > section[aria-labelledby="categories-heading"] > p:last-child a:hover,
-  body.page-home main > section[aria-labelledby="booking-process-heading"] > p:last-child a:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-
-  body.page-home main > section[aria-labelledby="categories-heading"] > p:last-child a:hover::after,
-  body.page-home main > section[aria-labelledby="booking-process-heading"] > p:last-child a:hover::after {
-    transform: translateX(0.2rem);
-  }
-
   main > section > p > a:only-child:hover::after {
     transform: translateX(0.2rem);
-  }
-
-  body.page-home main > section:first-of-type figure:hover img,
-  body.page-home main > section[aria-labelledby="spaces-heading"] figure:hover img {
-    transform: scale(1.03);
-  }
-
-  body.page-booking button:hover {
-    transform: translateY(-1px);
-  }
-
-  body.page-booking button[type="submit"]:hover {
-    box-shadow: 0 14px 32px var(--accent-glow);
-  }
-
-  body.page-booking button[type="reset"]:hover {
-    border-color: var(--accent);
-    background: var(--overlay-strong);
-    color: var(--accent);
-  }
-
-  tbody tr:hover {
-    background: var(--overlay);
   }
 }
 
 /* --------------------------------------------------------------------------
-   14. Responsive layout
+   8. Global responsive layout
    -------------------------------------------------------------------------- */
 
 @media (max-width: 980px) {
-  body.page-home main > section:first-of-type {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "title"
-      "copy"
-      "cta"
-      "media";
+  .theme-switcher {
+    flex-basis: 100%;
+    justify-content: center;
+    margin-left: 0;
+    padding-top: 0.45rem;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
   }
 
-  body.page-home main > section:first-of-type h2 {
-    max-width: 14ch;
+  html {
+    scroll-padding-top: 10rem;
   }
 
-  body.page-home main > section:first-of-type figure {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
+  main > section {
+    scroll-margin-top: 10rem;
   }
 }
 
@@ -1301,11 +653,11 @@ body > footer strong {
   }
 
   html {
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 11rem;
   }
 
   main > section {
-    scroll-margin-top: 8rem;
+    scroll-margin-top: 11rem;
   }
 
   main {
@@ -1316,22 +668,6 @@ body > footer strong {
     margin-top: 3rem;
   }
 
-  main > section:has(> article) {
-    grid-template-columns: 1fr;
-  }
-
-  body.page-home main > section:first-of-type {
-    padding: 1.1rem;
-    border-radius: var(--radius-md);
-  }
-
-  body.page-home main > section:first-of-type h2 {
-    font-size: clamp(2.7rem, 13vw, 4.2rem);
-  }
-
-  body.page-home main > section:first-of-type figure {
-    aspect-ratio: 4 / 3;
-  }
 
   body:not(.page-home) main > section:first-of-type {
     padding: 1.2rem;
@@ -1340,36 +676,6 @@ body > footer strong {
 
   body:not(.page-home) main > section:first-of-type h2 {
     font-size: clamp(2rem, 10vw, 3rem);
-  }
-
-  main > section > dl {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-
-  main > section > dl dd {
-    margin-bottom: 0.8rem;
-  }
-
-  main > section > dl dd:last-child {
-    margin-bottom: 0;
-  }
-
-  body.page-booking fieldset {
-    grid-template-columns: 1fr;
-  }
-
-  body.page-booking form > p:has(button) {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  body.page-booking button {
-    width: 100%;
-  }
-
-  table {
-    min-width: 620px;
   }
 }
 
@@ -1388,35 +694,30 @@ body > footer strong {
     font-size: 0.76rem;
   }
 
-  body.page-home main > section:first-of-type > p:nth-of-type(2) a {
+  .theme-switcher__control {
     width: 100%;
-    justify-content: center;
+    max-width: 22rem;
+    justify-content: space-between;
+    gap: 0.2rem;
+    padding-left: 0.4rem;
+    padding-right: 0.2rem;
   }
 
-  .table-scroll {
-    border-radius: var(--radius-sm);
+  .theme-option__surface {
+    gap: 0.25rem;
+    padding: 0.25rem 0.4rem;
+    font-size: 0.66rem;
   }
 
-  table {
-    min-width: 560px;
-    font-size: 0.82rem;
-  }
-
-  th,
-  td {
-    padding: 0.65rem 0.75rem;
+  .theme-option__swatch {
+    width: 0.45rem;
+    height: 0.45rem;
   }
 }
 
 /* --------------------------------------------------------------------------
-   15. Graceful fallbacks and reduced motion
+   9. Reduced motion
    -------------------------------------------------------------------------- */
-
-@supports not selector(:has(*)) {
-  main > section > article + article {
-    margin-top: 1rem;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
