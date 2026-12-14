@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CampusReserve | Reservations</title>
-  <meta name="description" content="View demonstration reservation records for university facilities, with reference number, facility, date, purpose and status.">
+  <meta name="description" content="View a fictional January 2027 sample reservation history with reference, facility, requester, purpose, date, time, attendees, requested-on date, status and reviewer note.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="css/shared/lists.css">
   <link rel="stylesheet" href="css/shared/tables.css">
+  <link rel="stylesheet" href="css/pages/reservations.css">
   <script src="theme.js" defer></script>
 </head>
 <body class="page-reservations">
@@ -16,7 +17,7 @@
   <header>
     <h1>CampusReserve</h1>
     <p>University facility booking and scheduling.</p>
-    <p>View reservation records and their status.</p>
+    <p>View sample reservation records and their status.</p>
   </header>
 
   <nav aria-label="Main navigation">
@@ -60,11 +61,23 @@
     <section aria-labelledby="reservations-intro-heading">
       <h2 id="reservations-intro-heading">Reservations</h2>
       <p>
-        <strong>The records below are fictional demonstration data.</strong> They are not real
-        bookings and are not linked to any person or account.
+        <strong>All reservation records on this page are fictional demonstration data.</strong>
+        They are not real bookings, are not linked to any person or account, and do not confirm
+        that a room has been reserved. The twelve records below are a selected sample ledger for
+        January 2027, not a complete booking database. Requester names and departments are
+        invented for demonstration.
       </p>
+      <div class="data-notice">
+        <p>
+          <strong>Static sample content.</strong> Records, statuses, and reviewer notes are
+          written directly into this page. Nothing here is generated, stored, or updated by a
+          backend, and scheduled academic classes always take priority over general facility
+          requests.
+        </p>
+      </div>
       <p>
-        <a href="booking.html">See how to send a booking request</a> for your own session.
+        <a href="booking.html">See how to send a booking request</a> for your own session, or
+        <a href="availability.html">review the sample availability tables</a>.
       </p>
     </section>
 
@@ -72,87 +85,307 @@
       <h2 id="status-key-heading">Sample status values</h2>
       <dl>
         <dt class="status status--pending">Pending</dt>
-        <dd>Sample status for a request that has been recorded but not yet reviewed by a facility manager.</dd>
+        <dd>
+          Sample status for a request that has been recorded but not yet reviewed. A pending
+          request does not block the room and is not shown as Reserved in the availability tables.
+        </dd>
         <dt class="status status--approved">Approved</dt>
-        <dd>Sample status for a request that a facility manager has agreed to the space.</dd>
+        <dd>
+          Sample status for a request that a facility manager has agreed to in this fictional
+          example. It is not proof of a real confirmed booking.
+        </dd>
         <dt class="status status--rejected">Rejected</dt>
-        <dd>Sample status for a request that was declined, for example because the space was required for maintenance or could not meet the group size.</dd>
+        <dd>
+          Sample status for a request that was declined, for example because an academic class
+          takes priority or the group is larger than the room capacity.
+        </dd>
       </dl>
     </section>
 
     <section aria-labelledby="records-heading">
-      <h2 id="records-heading">Reservation records</h2>
+      <h2 id="records-heading">Reservation history</h2>
+      <p>
+        The ledger covers January 2027 and uses references in the
+        <code>CR-2027-NNNN</code> format. Each record lists a fictional requested-on date that
+        is earlier than its reservation date. Dates from Monday 18 to Wednesday 20 January 2027
+        can be compared with the
+        <a href="availability.html">sample academic timetable and room availability</a>. Records
+        dated after 20 January are outside that three-day snapshot and are therefore not shown
+        in those availability tables.
+      </p>
 
-      <div class="table-scroll">
+      <div class="table-scroll reservations-grid">
         <table>
         <caption>
-          Demonstration reservation records, with reference numbers in the format CR-YYYY-NNN
+          Fictional sample reservation history for January 2027 (12 records)
         </caption>
         <thead>
           <tr>
-            <th scope="col">Reference number</th>
-            <th scope="col">Facility</th>
-            <th scope="col">Date</th>
-            <th scope="col">Time</th>
+            <th scope="col">Reservation reference</th>
+            <th scope="col">Facility name and ID</th>
+            <th scope="col">Requester</th>
             <th scope="col">Purpose</th>
+            <th scope="col">Reservation date</th>
+            <th scope="col">Time</th>
+            <th scope="col">Attendees</th>
+            <th scope="col">Requested on</th>
             <th scope="col">Sample status</th>
-            <th scope="col">Sample reviewer note</th>
+            <th scope="col">Reviewer note</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">CR-2026-0141</th>
-            <td>Sample Computer Laboratory A (LAB-101)</td>
-            <td>Mon 12 Oct 2026</td>
-            <td>14:00 &ndash; 16:00</td>
-            <td>Group project development session</td>
+            <th scope="row">CR-2027-0001</th>
+            <td class="reservation-facility">
+              Sample Computer Laboratory A
+              <span class="facility-id">LAB-101</span>
+            </td>
+            <td class="reservation-requester">
+              Hana Bekele
+              <span class="requester-department">Computer Science</span>
+            </td>
+            <td class="reservation-purpose">Group project development session</td>
+            <td class="reservation-date">Mon 18 Jan 2027</td>
+            <td class="reservation-time">09:00 &ndash; 10:30</td>
+            <td class="reservation-attendees">12</td>
+            <td class="reservation-requested">Fri 8 Jan 2027</td>
             <td class="status status--approved">Approved</td>
-            <td>Sample record. Space released after the session.</td>
+            <td class="reservation-reviewer-note">
+              Sample approval for a general booking. The 09:00&ndash;10:30 slot is shown as
+              Available for this room on Monday 18 January 2027.
+            </td>
           </tr>
           <tr>
-            <th scope="row">CR-2026-0142</th>
-            <td>Sample Lecture Hall 1 (LTH-201)</td>
-            <td>Tue 13 Oct 2026</td>
-            <td>09:00 &ndash; 10:30</td>
-            <td>Guest lecture for an invited speaker</td>
+            <th scope="row">CR-2027-0002</th>
+            <td class="reservation-facility">
+              Sample Classroom A1
+              <span class="facility-id">ABA-101</span>
+            </td>
+            <td class="reservation-requester">
+              Dawit Alemu
+              <span class="requester-department">Business Administration</span>
+            </td>
+            <td class="reservation-purpose">Student society planning meeting</td>
+            <td class="reservation-date">Mon 18 Jan 2027</td>
+            <td class="reservation-time">11:00 &ndash; 12:30</td>
+            <td class="reservation-attendees">18</td>
+            <td class="reservation-requested">Mon 11 Jan 2027</td>
             <td class="status status--approved">Approved</td>
-            <td>Sample record. Confirmed with the department office.</td>
+            <td class="reservation-reviewer-note">
+              Sample approval. The 11:00&ndash;12:30 slot is shown as Available on Monday
+              18 January 2027.
+            </td>
           </tr>
           <tr>
-            <th scope="row">CR-2026-0143</th>
-            <td>Sample Study Room 3 (STU-003)</td>
-            <td>Wed 14 Oct 2026</td>
-            <td>16:00 &ndash; 18:00</td>
-            <td>Peer revision session</td>
+            <th scope="row">CR-2027-0003</th>
+            <td class="reservation-facility">
+              Sample Lecture Hall 1
+              <span class="facility-id">LTH-201</span>
+            </td>
+            <td class="reservation-requester">
+              Meron Tadesse
+              <span class="requester-department">Software Engineering</span>
+            </td>
+            <td class="reservation-purpose">Software engineering review session</td>
+            <td class="reservation-date">Mon 18 Jan 2027</td>
+            <td class="reservation-time">11:00 &ndash; 12:30</td>
+            <td class="reservation-attendees">60</td>
+            <td class="reservation-requested">Tue 12 Jan 2027</td>
+            <td class="status status--pending">Pending</td>
+            <td class="reservation-reviewer-note">
+              Sample pending request, not a reservation. It does not block the room; the same
+              slot is shown as Available and is not marked Reserved.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CR-2027-0004</th>
+            <td class="reservation-facility">
+              Sample Computer Laboratory B
+              <span class="facility-id">LAB-102</span>
+            </td>
+            <td class="reservation-requester">
+              Yonas Girma
+              <span class="requester-department">Software Engineering</span>
+            </td>
+            <td class="reservation-purpose">Laboratory practical review</td>
+            <td class="reservation-date">Mon 18 Jan 2027</td>
+            <td class="reservation-time">09:00 &ndash; 10:30</td>
+            <td class="reservation-attendees">20</td>
+            <td class="reservation-requested">Wed 6 Jan 2027</td>
             <td class="status status--rejected">Rejected</td>
-            <td>Sample record. Declined because the room was closed for maintenance.</td>
+            <td class="reservation-reviewer-note">
+              Sample rejection. The room is occupied by academic class SE-301, which takes
+              priority over general requests.
+            </td>
           </tr>
           <tr>
-            <th scope="row">CR-2026-0144</th>
-            <td>Sample Meeting Room 5 (MTR-005)</td>
-            <td>Fri 16 Oct 2026</td>
-            <td>11:00 &ndash; 12:00</td>
-            <td>Student society committee meeting</td>
-            <td class="status status--pending">Pending</td>
-            <td>Sample record. Awaiting review by the facility manager.</td>
-          </tr>
-          <tr>
-            <th scope="row">CR-2026-0145</th>
-            <td>Sample Computer Laboratory B (LAB-102)</td>
-            <td>Tue 20 Oct 2026</td>
-            <td>09:00 &ndash; 12:30</td>
-            <td>Laboratory practical with a teaching assistant</td>
-            <td class="status status--pending">Pending</td>
-            <td>Sample record. Submitted but not yet reviewed.</td>
-          </tr>
-          <tr>
-            <th scope="row">CR-2026-0146</th>
-            <td>Sample Study Room 4 (STU-004)</td>
-            <td>Wed 21 Oct 2026</td>
-            <td>13:00 &ndash; 15:00</td>
-            <td>Small group assignment work</td>
+            <th scope="row">CR-2027-0005</th>
+            <td class="reservation-facility">
+              Sample Examination Hall
+              <span class="facility-id">CAB-001</span>
+            </td>
+            <td class="reservation-requester">
+              Selam Haile
+              <span class="requester-department">Electrical Engineering</span>
+            </td>
+            <td class="reservation-purpose">Mid-year revision session</td>
+            <td class="reservation-date">Tue 19 Jan 2027</td>
+            <td class="reservation-time">11:00 &ndash; 12:30</td>
+            <td class="reservation-attendees">80</td>
+            <td class="reservation-requested">Thu 14 Jan 2027</td>
             <td class="status status--approved">Approved</td>
-            <td>Sample record. Booked for a group of eight.</td>
+            <td class="reservation-reviewer-note">
+              Sample approval. The 11:00&ndash;12:30 slot is shown as Available for this room on
+              Tuesday 19 January 2027.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CR-2027-0006</th>
+            <td class="reservation-facility">
+              Sample Seminar Room A3
+              <span class="facility-id">ABA-301</span>
+            </td>
+            <td class="reservation-requester">
+              Abel Kebede
+              <span class="requester-department">Mathematics</span>
+            </td>
+            <td class="reservation-purpose">Mathematics tutorial group study</td>
+            <td class="reservation-date">Tue 19 Jan 2027</td>
+            <td class="reservation-time">14:00 &ndash; 15:30</td>
+            <td class="reservation-attendees">15</td>
+            <td class="reservation-requested">Fri 15 Jan 2027</td>
+            <td class="status status--pending">Pending</td>
+            <td class="reservation-reviewer-note">
+              Sample pending request. It does not block the room; the 14:00&ndash;15:30 slot
+              remains Available in the sample availability table.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CR-2027-0007</th>
+            <td class="reservation-facility">
+              Sample Lecture Hall 2
+              <span class="facility-id">LTH-202</span>
+            </td>
+            <td class="reservation-requester">
+              Ruth Mekonnen
+              <span class="requester-department">Electrical Engineering</span>
+            </td>
+            <td class="reservation-purpose">Signals and systems revision</td>
+            <td class="reservation-date">Wed 20 Jan 2027</td>
+            <td class="reservation-time">09:00 &ndash; 10:30</td>
+            <td class="reservation-attendees">40</td>
+            <td class="reservation-requested">Mon 4 Jan 2027</td>
+            <td class="status status--rejected">Rejected</td>
+            <td class="reservation-reviewer-note">
+              Sample rejection. The room is occupied by academic class EE-230, which takes
+              priority over general requests.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CR-2027-0008</th>
+            <td class="reservation-facility">
+              Sample Auditorium
+              <span class="facility-id">STC-AUD</span>
+            </td>
+            <td class="reservation-requester">
+              Samuel Abebe
+              <span class="requester-department">Business Administration</span>
+            </td>
+            <td class="reservation-purpose">Guest speaker event</td>
+            <td class="reservation-date">Wed 20 Jan 2027</td>
+            <td class="reservation-time">09:00 &ndash; 10:30</td>
+            <td class="reservation-attendees">120</td>
+            <td class="reservation-requested">Tue 5 Jan 2027</td>
+            <td class="status status--approved">Approved</td>
+            <td class="reservation-reviewer-note">
+              Sample approval. The 09:00&ndash;10:30 slot is shown as Available for the
+              auditorium on Wednesday 20 January 2027.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CR-2027-0009</th>
+            <td class="reservation-facility">
+              Sample Meeting Room 5
+              <span class="facility-id">MTR-005</span>
+            </td>
+            <td class="reservation-requester">
+              Bethel Tesfaye
+              <span class="requester-department">Computer Science</span>
+            </td>
+            <td class="reservation-purpose">Student committee meeting</td>
+            <td class="reservation-date">Wed 20 Jan 2027</td>
+            <td class="reservation-time">09:00 &ndash; 10:30</td>
+            <td class="reservation-attendees">10</td>
+            <td class="reservation-requested">Mon 11 Jan 2027</td>
+            <td class="status status--approved">Approved</td>
+            <td class="reservation-reviewer-note">
+              Sample approval. The 09:00&ndash;10:30 slot is shown as Available for this room on
+              Wednesday 20 January 2027.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CR-2027-0010</th>
+            <td class="reservation-facility">
+              Sample Study Room 3
+              <span class="facility-id">STU-003</span>
+            </td>
+            <td class="reservation-requester">
+              Nahom Desta
+              <span class="requester-department">Computer Science</span>
+            </td>
+            <td class="reservation-purpose">Peer revision group</td>
+            <td class="reservation-date">Mon 25 Jan 2027</td>
+            <td class="reservation-time">10:00 &ndash; 11:30</td>
+            <td class="reservation-attendees">10</td>
+            <td class="reservation-requested">Wed 13 Jan 2027</td>
+            <td class="status status--rejected">Rejected</td>
+            <td class="reservation-reviewer-note">
+              Sample rejection. The request is for 10 attendees, but Sample Study Room 3 has a
+              catalogue capacity of 6.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CR-2027-0011</th>
+            <td class="reservation-facility">
+              Sample Classroom B1
+              <span class="facility-id">ABB-101</span>
+            </td>
+            <td class="reservation-requester">
+              Kalkidan Assefa
+              <span class="requester-department">Mechanical Engineering</span>
+            </td>
+            <td class="reservation-purpose">Engineering drawing study group</td>
+            <td class="reservation-date">Thu 21 Jan 2027</td>
+            <td class="reservation-time">10:00 &ndash; 11:30</td>
+            <td class="reservation-attendees">24</td>
+            <td class="reservation-requested">Fri 8 Jan 2027</td>
+            <td class="status status--pending">Pending</td>
+            <td class="reservation-reviewer-note">
+              Sample pending request for a date after the three-day availability snapshot. It
+              does not block the room and is not represented in those availability tables.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CR-2027-0012</th>
+            <td class="reservation-facility">
+              Sample Group Study Room
+              <span class="facility-id">LIB-101</span>
+            </td>
+            <td class="reservation-requester">
+              Rahel Bekele
+              <span class="requester-department">Architecture</span>
+            </td>
+            <td class="reservation-purpose">Quiet group reading session</td>
+            <td class="reservation-date">Fri 29 Jan 2027</td>
+            <td class="reservation-time">13:00 &ndash; 15:00</td>
+            <td class="reservation-attendees">8</td>
+            <td class="reservation-requested">Mon 18 Jan 2027</td>
+            <td class="status status--approved">Approved</td>
+            <td class="reservation-reviewer-note">
+              Sample approval for a date after the three-day availability snapshot. The group
+              size is within the room capacity, and the record is not represented in those
+              availability tables.
+            </td>
           </tr>
         </tbody>
       </table>
