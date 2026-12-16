@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CampusReserve | Availability</title>
-  <meta name="description" content="Check demonstration availability schedules for university facilities by date, time slot and status.">
+  <meta name="description" content="Review a fictional academic timetable and sample room-level availability for 20 catalogue spaces across three demonstration days.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="css/shared/lists.css">
   <link rel="stylesheet" href="css/shared/tables.css">
+  <link rel="stylesheet" href="css/pages/availability.css">
   <script src="theme.js" defer></script>
 </head>
 <body class="page-availability">
@@ -16,7 +17,7 @@
   <header>
     <h1>CampusReserve</h1>
     <p>University facility booking and scheduling.</p>
-    <p>Check facility availability by date and time slot.</p>
+    <p>Check sample facility availability by date and time slot.</p>
   </header>
 
   <nav aria-label="Main navigation">
@@ -60,154 +61,318 @@
     <section aria-labelledby="schedule-intro-heading">
       <h2 id="schedule-intro-heading">Availability</h2>
       <p>
-        Schedules are shown for Monday 19 to Wednesday 21 October 2026. <strong>These are
-        demonstration schedules, not live availability.</strong>
+        This page shows a fictional academic timetable and sample room-level availability for
+        Monday 18 to Wednesday 20 January 2027. <strong>All sessions and statuses are
+        demonstration data, not live availability.</strong>
       </p>
+      <div class="data-notice">
+        <p>
+          <strong>Fictional demonstration data.</strong> The timetable below is an invented
+          sample and is not an official AASTU timetable. It does not sync with any real
+          scheduling system and does not represent the current state of any room.
+        </p>
+      </div>
     </section>
 
     <section aria-labelledby="status-key-heading">
       <h2 id="status-key-heading">Sample status values</h2>
       <dl>
         <dt class="status status--available">Available</dt>
-        <dd>Sample entry showing the space as free for that time slot.</dd>
+        <dd>Free in this fictional sample schedule for a general facility booking.</dd>
         <dt class="status status--reserved">Reserved</dt>
-        <dd>Sample entry showing the space as already held by a booking request.</dd>
+        <dd>Held by a fictional general reservation. This is not an academic class.</dd>
         <dt class="status status--unavailable">Unavailable</dt>
-        <dd>Sample entry showing the space as closed for maintenance, timetabled teaching, or events.</dd>
+        <dd>
+          Occupied by an academic class, maintenance, or an event. Scheduled academic classes
+          always take priority over general facility bookings.
+        </dd>
       </dl>
     </section>
 
-    <section aria-labelledby="selected-schedule-heading">
-      <h2 id="selected-schedule-heading">Sample schedule by facility and time slot</h2>
-      <p>Sample data for four facilities across three sample weekdays, 19 to 21 October 2026.</p>
+    <section aria-labelledby="timetable-heading">
+      <h2 id="timetable-heading">Sample academic timetable</h2>
+      <p>
+        The table lists 19 fictional teaching sessions across three days. Each session uses a
+        room from the 20-space catalogue, and every building and floor matches that catalogue.
+        Course codes, course names, departments, and sections are invented for demonstration.
+      </p>
 
-      <div class="table-scroll">
+      <div class="table-scroll timetable-grid">
         <table>
         <caption>
-          Sample availability for four selected facilities, Monday 19 to Wednesday 21 October 2026
+          Fictional sample academic timetable, Monday 18 to Wednesday 20 January 2027
+          (19 sessions)
         </caption>
         <thead>
           <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Time slot</th>
-            <th scope="col">Facility</th>
-            <th scope="col">Facility reference</th>
-            <th scope="col">Sample status</th>
+            <th scope="col">Day and date</th>
+            <th scope="col">Time</th>
+            <th scope="col">Course code</th>
+            <th scope="col">Course name</th>
+            <th scope="col">Department</th>
+            <th scope="col">Academic section</th>
+            <th scope="col">Building</th>
+            <th scope="col">Floor</th>
+            <th scope="col">Room ID</th>
+            <th scope="col">Class type</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
+            <th scope="row">Mon 18 Jan 2027</th>
             <td>09:00 &ndash; 10:30</td>
-            <td>Sample Computer Laboratory A</td>
-            <td>LAB-101</td>
-            <td class="status status--available">Available</td>
-          </tr>
-          <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
-            <td>09:00 &ndash; 10:30</td>
-            <td>Sample Lecture Hall 1</td>
+            <td>CS-201</td>
+            <td>Data Structures and Algorithms</td>
+            <td>Computer Science</td>
+            <td>A</td>
+            <td>Central Academic Building</td>
+            <td>2</td>
             <td>LTH-201</td>
-            <td class="status status--reserved">Reserved</td>
+            <td>Lecture</td>
           </tr>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
+            <th scope="row">Mon 18 Jan 2027</th>
             <td>09:00 &ndash; 10:30</td>
-            <td>Sample Study Room 3</td>
-            <td>STU-003</td>
-            <td class="status status--available">Available</td>
+            <td>SE-301</td>
+            <td>Software Architecture</td>
+            <td>Software Engineering</td>
+            <td>B</td>
+            <td>Engineering Building</td>
+            <td>1</td>
+            <td>LAB-102</td>
+            <td>Laboratory</td>
           </tr>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
+            <th scope="row">Mon 18 Jan 2027</th>
+            <td>11:00 &ndash; 12:30</td>
+            <td>EE-210</td>
+            <td>Digital Electronics</td>
+            <td>Electrical Engineering</td>
+            <td>A</td>
+            <td>Engineering Building</td>
+            <td>2</td>
+            <td>ENG-203</td>
+            <td>Laboratory</td>
+          </tr>
+          <tr>
+            <th scope="row">Mon 18 Jan 2027</th>
+            <td>11:00 &ndash; 12:30</td>
+            <td>MTH-101</td>
+            <td>Calculus I</td>
+            <td>Mathematics</td>
+            <td>C</td>
+            <td>Central Academic Building</td>
+            <td>1</td>
+            <td>CAB-104</td>
+            <td>Lecture</td>
+          </tr>
+          <tr>
+            <th scope="row">Mon 18 Jan 2027</th>
+            <td>11:00 &ndash; 12:30</td>
+            <td>ENG-120</td>
+            <td>Engineering Drawing</td>
+            <td>Mechanical Engineering</td>
+            <td>A</td>
+            <td>Engineering Building</td>
+            <td>3</td>
+            <td>ENG-301</td>
+            <td>Workshop</td>
+          </tr>
+          <tr>
+            <th scope="row">Mon 18 Jan 2027</th>
+            <td>14:00 &ndash; 15:30</td>
+            <td>CS-102</td>
+            <td>Programming Fundamentals</td>
+            <td>Computer Science</td>
+            <td>D</td>
+            <td>Academic Block A</td>
+            <td>2</td>
+            <td>ABA-203</td>
+            <td>Laboratory</td>
+          </tr>
+          <tr>
+            <th scope="row">Mon 18 Jan 2027</th>
+            <td>14:00 &ndash; 15:30</td>
+            <td>PHY-150</td>
+            <td>Physics for Engineers</td>
+            <td>Physics</td>
+            <td>B</td>
+            <td>Academic Block B</td>
+            <td>2</td>
+            <td>ABB-201</td>
+            <td>Laboratory</td>
+          </tr>
+          <tr>
+            <th scope="row">Tue 19 Jan 2027</th>
             <td>09:00 &ndash; 10:30</td>
-            <td>Sample Meeting Room 5</td>
-            <td>MTR-005</td>
-            <td class="status status--available">Available</td>
-          </tr>
-          <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
-            <td>11:00 &ndash; 12:30</td>
-            <td>Sample Computer Laboratory A</td>
-            <td>LAB-101</td>
-            <td class="status status--reserved">Reserved</td>
-          </tr>
-          <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
-            <td>11:00 &ndash; 12:30</td>
-            <td>Sample Lecture Hall 1</td>
+            <td>CS-301</td>
+            <td>Database Systems</td>
+            <td>Computer Science</td>
+            <td>B</td>
+            <td>Central Academic Building</td>
+            <td>2</td>
             <td>LTH-201</td>
-            <td class="status status--available">Available</td>
+            <td>Lecture</td>
           </tr>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
+            <th scope="row">Tue 19 Jan 2027</th>
+            <td>09:00 &ndash; 10:30</td>
+            <td>SE-210</td>
+            <td>Human-Computer Interaction</td>
+            <td>Software Engineering</td>
+            <td>A</td>
+            <td>Academic Block A</td>
+            <td>1</td>
+            <td>ABA-101</td>
+            <td>Lecture</td>
+          </tr>
+          <tr>
+            <th scope="row">Tue 19 Jan 2027</th>
             <td>11:00 &ndash; 12:30</td>
-            <td>Sample Study Room 3</td>
-            <td>STU-003</td>
-            <td class="status status--unavailable">Unavailable</td>
+            <td>BUS-101</td>
+            <td>Introduction to Business</td>
+            <td>Business Administration</td>
+            <td>C</td>
+            <td>Central Academic Building</td>
+            <td>2</td>
+            <td>CAB-203</td>
+            <td>Seminar</td>
           </tr>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
+            <th scope="row">Tue 19 Jan 2027</th>
             <td>11:00 &ndash; 12:30</td>
-            <td>Sample Meeting Room 5</td>
-            <td>MTR-005</td>
-            <td class="status status--reserved">Reserved</td>
+            <td>MTH-201</td>
+            <td>Linear Algebra</td>
+            <td>Mathematics</td>
+            <td>A</td>
+            <td>Academic Block B</td>
+            <td>1</td>
+            <td>ABB-101</td>
+            <td>Tutorial</td>
           </tr>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
+            <th scope="row">Tue 19 Jan 2027</th>
             <td>14:00 &ndash; 15:30</td>
-            <td>Sample Computer Laboratory A</td>
+            <td>CS-220</td>
+            <td>Operating Systems</td>
+            <td>Computer Science</td>
+            <td>C</td>
+            <td>Engineering Building</td>
+            <td>1</td>
             <td>LAB-101</td>
-            <td class="status status--available">Available</td>
+            <td>Laboratory</td>
           </tr>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
+            <th scope="row">Tue 19 Jan 2027</th>
             <td>14:00 &ndash; 15:30</td>
-            <td>Sample Lecture Hall 1</td>
-            <td>LTH-201</td>
-            <td class="status status--unavailable">Unavailable</td>
+            <td>EE-101</td>
+            <td>Circuit Analysis</td>
+            <td>Electrical Engineering</td>
+            <td>D</td>
+            <td>Central Academic Building</td>
+            <td>0</td>
+            <td>CAB-001</td>
+            <td>Examination</td>
           </tr>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
-            <td>14:00 &ndash; 15:30</td>
-            <td>Sample Study Room 3</td>
-            <td>STU-003</td>
-            <td class="status status--available">Available</td>
+            <th scope="row">Wed 20 Jan 2027</th>
+            <td>09:00 &ndash; 10:30</td>
+            <td>EE-230</td>
+            <td>Signals and Systems</td>
+            <td>Electrical Engineering</td>
+            <td>B</td>
+            <td>Central Academic Building</td>
+            <td>0</td>
+            <td>LTH-202</td>
+            <td>Lecture</td>
           </tr>
           <tr>
-            <th scope="row">Mon 19 Oct 2026</th>
+            <th scope="row">Wed 20 Jan 2027</th>
+            <td>09:00 &ndash; 10:30</td>
+            <td>CS-210</td>
+            <td>Object-Oriented Programming</td>
+            <td>Computer Science</td>
+            <td>A</td>
+            <td>Academic Block A</td>
+            <td>2</td>
+            <td>ABA-203</td>
+            <td>Laboratory</td>
+          </tr>
+          <tr>
+            <th scope="row">Wed 20 Jan 2027</th>
+            <td>11:00 &ndash; 12:30</td>
+            <td>BUS-110</td>
+            <td>Principles of Management</td>
+            <td>Business Administration</td>
+            <td>A</td>
+            <td>Student Centre</td>
+            <td>0</td>
+            <td>STC-AUD</td>
+            <td>Guest lecture</td>
+          </tr>
+          <tr>
+            <th scope="row">Wed 20 Jan 2027</th>
+            <td>11:00 &ndash; 12:30</td>
+            <td>SE-320</td>
+            <td>Software Testing</td>
+            <td>Software Engineering</td>
+            <td>C</td>
+            <td>Engineering Building</td>
+            <td>1</td>
+            <td>LAB-102</td>
+            <td>Laboratory</td>
+          </tr>
+          <tr>
+            <th scope="row">Wed 20 Jan 2027</th>
             <td>14:00 &ndash; 15:30</td>
-            <td>Sample Meeting Room 5</td>
-            <td>MTR-005</td>
-            <td class="status status--available">Available</td>
+            <td>MTH-102</td>
+            <td>Discrete Mathematics</td>
+            <td>Mathematics</td>
+            <td>B</td>
+            <td>Academic Block A</td>
+            <td>3</td>
+            <td>ABA-301</td>
+            <td>Tutorial</td>
+          </tr>
+          <tr>
+            <th scope="row">Wed 20 Jan 2027</th>
+            <td>14:00 &ndash; 15:30</td>
+            <td>ARC-110</td>
+            <td>Architectural Graphics</td>
+            <td>Architecture</td>
+            <td>A</td>
+            <td>Engineering Building</td>
+            <td>3</td>
+            <td>ENG-301</td>
+            <td>Workshop</td>
           </tr>
         </tbody>
       </table>
       </div>
     </section>
 
-    <section aria-labelledby="overview-schedule-heading">
-      <h2 id="overview-schedule-heading">Sample status by facility and day</h2>
+    <section aria-labelledby="room-availability-heading">
+      <h2 id="room-availability-heading">Sample room availability</h2>
       <p>
-        Each cell shows the sample status for one facility on one day at the
-        <strong>09:00 &ndash; 10:30</strong> time slot, which is the first slot listed in the
-        detailed table above. For Monday 19 October these cells match the 09:00 &ndash; 10:30 rows of
-        that table exactly. Tuesday 20 and Wednesday 21 October appear only in this table, so they are
-        independent sample entries with no time-slot detail elsewhere on this page.
+        Each daily table lists all 20 catalogue spaces once, with three time slots. Every
+        timetabled academic class appears as <strong>Unavailable</strong> and names its course
+        code. General reservations are marked <strong>Reserved</strong>. Maintenance and events
+        are marked <strong>Unavailable</strong> with a short reason.
       </p>
 
-      <div class="table-scroll">
+      <h3 class="availability-day">Monday 18 January 2027</h3>
+      <div class="table-scroll availability-grid">
         <table>
         <caption>
-          Sample status at the 09:00 &ndash; 10:30 time slot for all seven catalogue facilities,
-          19 to 21 October 2026
+          Fictional sample room availability for Monday 18 January 2027, all 20 catalogue spaces
         </caption>
         <thead>
           <tr>
-            <th scope="col">Facility</th>
-            <th scope="col">Facility reference</th>
-            <th scope="col">Mon 19 Oct 2026, 09:00 &ndash; 10:30</th>
-            <th scope="col">Tue 20 Oct 2026, 09:00 &ndash; 10:30</th>
-            <th scope="col">Wed 21 Oct 2026, 09:00 &ndash; 10:30</th>
+            <th scope="col">Room name</th>
+            <th scope="col">Room ID</th>
+            <th scope="col">09:00 &ndash; 10:30</th>
+            <th scope="col">11:00 &ndash; 12:30</th>
+            <th scope="col">14:00 &ndash; 15:30</th>
           </tr>
         </thead>
         <tbody>
@@ -215,21 +380,42 @@
             <th scope="row">Sample Computer Laboratory A</th>
             <td>LAB-101</td>
             <td class="status status--available">Available</td>
-            <td class="status status--reserved">Reserved</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
             <td class="status status--available">Available</td>
           </tr>
           <tr>
             <th scope="row">Sample Computer Laboratory B</th>
             <td>LAB-102</td>
-            <td class="status status--reserved">Reserved</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: SE-301</span></td>
             <td class="status status--available">Available</td>
-            <td class="status status--unavailable">Unavailable</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Computer Laboratory C</th>
+            <td>ABA-203</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: CS-102</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Electronics Laboratory</th>
+            <td>ENG-203</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: EE-210</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Makerspace</th>
+            <td>ENG-301</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: ENG-120</span></td>
+            <td class="status status--available">Available</td>
           </tr>
           <tr>
             <th scope="row">Sample Lecture Hall 1</th>
             <td>LTH-201</td>
-            <td class="status status--reserved">Reserved</td>
-            <td class="status status--unavailable">Unavailable</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: CS-201</span></td>
+            <td class="status status--available">Available</td>
             <td class="status status--available">Available</td>
           </tr>
           <tr>
@@ -237,19 +423,68 @@
             <td>LTH-202</td>
             <td class="status status--available">Available</td>
             <td class="status status--available">Available</td>
-            <td class="status status--reserved">Reserved</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Maintenance</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom A1</th>
+            <td>ABA-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom A2</th>
+            <td>ABA-102</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Seminar Room A3</th>
+            <td>ABA-301</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom B1</th>
+            <td>ABB-101</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom C1</th>
+            <td>CAB-104</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: MTH-101</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Seminar Room C2</th>
+            <td>CAB-203</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Science Laboratory B2</th>
+            <td>ABB-201</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: PHY-150</span></td>
           </tr>
           <tr>
             <th scope="row">Sample Study Room 3</th>
             <td>STU-003</td>
             <td class="status status--available">Available</td>
-            <td class="status status--reserved">Reserved</td>
+            <td class="status status--available">Available</td>
             <td class="status status--available">Available</td>
           </tr>
           <tr>
             <th scope="row">Sample Study Room 4</th>
             <td>STU-004</td>
-            <td class="status status--unavailable">Unavailable</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Maintenance</span></td>
             <td class="status status--available">Available</td>
             <td class="status status--available">Available</td>
           </tr>
@@ -257,8 +492,349 @@
             <th scope="row">Sample Meeting Room 5</th>
             <td>MTR-005</td>
             <td class="status status--available">Available</td>
-            <td class="status status--reserved">Reserved</td>
-            <td class="status status--reserved">Reserved</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Group Study Room</th>
+            <td>LIB-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Examination Hall</th>
+            <td>CAB-001</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Auditorium</th>
+            <td>STC-AUD</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Event</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="availability-day">Tuesday 19 January 2027</h3>
+      <div class="table-scroll availability-grid">
+        <table>
+        <caption>
+          Fictional sample room availability for Tuesday 19 January 2027, all 20 catalogue spaces
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Room name</th>
+            <th scope="col">Room ID</th>
+            <th scope="col">09:00 &ndash; 10:30</th>
+            <th scope="col">11:00 &ndash; 12:30</th>
+            <th scope="col">14:00 &ndash; 15:30</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Sample Computer Laboratory A</th>
+            <td>LAB-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: CS-220</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Computer Laboratory B</th>
+            <td>LAB-102</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Computer Laboratory C</th>
+            <td>ABA-203</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Electronics Laboratory</th>
+            <td>ENG-203</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Makerspace</th>
+            <td>ENG-301</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Lecture Hall 1</th>
+            <td>LTH-201</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: CS-301</span></td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Lecture Hall 2</th>
+            <td>LTH-202</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom A1</th>
+            <td>ABA-101</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: SE-210</span></td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom A2</th>
+            <td>ABA-102</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Seminar Room A3</th>
+            <td>ABA-301</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom B1</th>
+            <td>ABB-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: MTH-201</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom C1</th>
+            <td>CAB-104</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Seminar Room C2</th>
+            <td>CAB-203</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: BUS-101</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Science Laboratory B2</th>
+            <td>ABB-201</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Study Room 3</th>
+            <td>STU-003</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Study Room 4</th>
+            <td>STU-004</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Maintenance</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Meeting Room 5</th>
+            <td>MTR-005</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Group Study Room</th>
+            <td>LIB-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Examination Hall</th>
+            <td>CAB-001</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: EE-101</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Auditorium</th>
+            <td>STC-AUD</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="availability-day">Wednesday 20 January 2027</h3>
+      <div class="table-scroll availability-grid">
+        <table>
+        <caption>
+          Fictional sample room availability for Wednesday 20 January 2027, all 20 catalogue spaces
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Room name</th>
+            <th scope="col">Room ID</th>
+            <th scope="col">09:00 &ndash; 10:30</th>
+            <th scope="col">11:00 &ndash; 12:30</th>
+            <th scope="col">14:00 &ndash; 15:30</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Sample Computer Laboratory A</th>
+            <td>LAB-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Computer Laboratory B</th>
+            <td>LAB-102</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: SE-320</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Computer Laboratory C</th>
+            <td>ABA-203</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: CS-210</span></td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Electronics Laboratory</th>
+            <td>ENG-203</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Makerspace</th>
+            <td>ENG-301</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: ARC-110</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Lecture Hall 1</th>
+            <td>LTH-201</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Lecture Hall 2</th>
+            <td>LTH-202</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: EE-230</span></td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom A1</th>
+            <td>ABA-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom A2</th>
+            <td>ABA-102</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Seminar Room A3</th>
+            <td>ABA-301</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: MTH-102</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom B1</th>
+            <td>ABB-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Classroom C1</th>
+            <td>CAB-104</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Seminar Room C2</th>
+            <td>CAB-203</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Science Laboratory B2</th>
+            <td>ABB-201</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Maintenance</span></td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Study Room 3</th>
+            <td>STU-003</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Study Room 4</th>
+            <td>STU-004</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Meeting Room 5</th>
+            <td>MTR-005</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--reserved">Reserved<span class="slot-note">General booking</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Group Study Room</th>
+            <td>LIB-101</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Examination Hall</th>
+            <td>CAB-001</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Event</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sample Auditorium</th>
+            <td>STC-AUD</td>
+            <td class="status status--available">Available</td>
+            <td class="status status--unavailable">Unavailable<span class="slot-note">Class: BUS-110</span></td>
+            <td class="status status--available">Available</td>
           </tr>
         </tbody>
       </table>
@@ -268,9 +844,15 @@
     <section aria-labelledby="schedule-notes-heading">
       <h2 id="schedule-notes-heading">About these schedules</h2>
       <p>
-        The dates and statuses are fixed examples that do not update. Facility details are on the
-        <a href="facilities.html">facilities page</a>, and you can
-        <a href="booking.html">send a booking request</a>.
+        The timetable and availability tables are fixed, static sample content. They do not
+        update, and there is no backend, database, live availability feed, automatic timetable
+        synchronisation, or automatic conflict detection. Web pages on this site do not confirm
+        bookings.
+      </p>
+      <p>
+        Facility details are on the <a href="facilities.html">facilities page</a>, and you can
+        <a href="booking.html">send a booking request</a>. Academic classes shown here take
+        priority over general facility bookings.
       </p>
     </section>
   </main>
