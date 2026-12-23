@@ -7,3 +7,48 @@ body.page-facilities a[href="availability.html"] {
   color: var(--accent);
   font-weight: 600;
 }
+
+/* --------------------------------------------------------------------------
+   Compact catalogue entries for additional sample spaces
+   -------------------------------------------------------------------------- */
+
+body.page-facilities .facility-compact-list {
+  margin: 0.4rem 0 0;
+  padding: clamp(1rem, 2.4vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+body.page-facilities main > section:has(> article) > .facility-compact-list {
+  grid-column: 1 / -1;
+}
+
+body.page-facilities .facility-compact-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+}
+
+body.page-facilities .facility-compact-list strong {
+  color: var(--text);
+}
+
+body.page-facilities .facility-compact-list .facility-ref {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+body.page-facilities .facility-compact-list .facility-meta {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* Keep the final card in an odd-sized category full width, matching the
+   single-card behaviour already defined in shared/cards.css. */
+body.page-facilities main > section:has(> article) > article:nth-of-type(odd):last-of-type {
+  grid-column: 1 / -1;
+}
