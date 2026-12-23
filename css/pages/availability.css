@@ -1,0 +1,45 @@
+/* ==========================================================================
+   CampusReserve - availability page
+   Page-specific layout for the fictional academic timetable and room-level
+   availability tables. Reuses tokens, shared table styles, and .table-scroll.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Table widths and spacing
+   -------------------------------------------------------------------------- */
+
+body.page-availability .timetable-grid table {
+  min-width: 1080px;
+}
+
+body.page-availability .availability-grid table {
+  min-width: 780px;
+}
+
+body.page-availability .table-scroll + .table-scroll {
+  margin-top: 1.4rem;
+}
+
+body.page-availability .availability-day {
+  margin: clamp(1.6rem, 3vw, 2.2rem) 0 0.9rem;
+  font-size: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   Status cells with a short reason
+   -------------------------------------------------------------------------- */
+
+body.page-availability .availability-grid td.status {
+  min-width: 150px;
+  white-space: normal;
+}
+
+body.page-availability .slot-note {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: normal;
+}

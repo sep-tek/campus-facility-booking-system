@@ -1,0 +1,73 @@
+/* ==========================================================================
+   CampusReserve - reservations page
+   Page-specific layout for the fictional January 2027 reservation history
+   table. Reuses tokens, shared table/status styles, and .table-scroll.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Table width and cell wrapping
+   -------------------------------------------------------------------------- */
+
+body.page-reservations .reservations-grid table {
+  min-width: 1180px;
+}
+
+body.page-reservations .reservations-grid caption {
+  max-width: 80ch;
+}
+
+body.page-reservations .reservations-grid th[scope="row"] {
+  white-space: nowrap;
+}
+
+body.page-reservations .reservations-grid .reservation-facility,
+body.page-reservations .reservations-grid .reservation-requester,
+body.page-reservations .reservations-grid .reservation-purpose,
+body.page-reservations .reservations-grid .reservation-reviewer-note {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body.page-reservations .reservations-grid .reservation-facility {
+  min-width: 210px;
+}
+
+body.page-reservations .reservations-grid .reservation-requester {
+  min-width: 170px;
+}
+
+body.page-reservations .reservations-grid .reservation-purpose {
+  min-width: 200px;
+}
+
+body.page-reservations .reservations-grid .reservation-reviewer-note {
+  min-width: 240px;
+}
+
+body.page-reservations .reservations-grid .reservation-date,
+body.page-reservations .reservations-grid .reservation-time,
+body.page-reservations .reservations-grid .reservation-requested {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Secondary detail lines
+   -------------------------------------------------------------------------- */
+
+body.page-reservations .reservations-grid .facility-id,
+body.page-reservations .reservations-grid .requester-department {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+body.page-reservations .reservations-grid .facility-id {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+body.page-reservations .reservations-grid .reservation-attendees {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
