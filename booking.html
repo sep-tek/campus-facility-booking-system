@@ -68,7 +68,8 @@
         or email address. No booking is created.
       </p>
       <p>
-        Available spaces are listed in the <a href="facilities.html">facilities directory</a>.
+        All 20 sample spaces are listed in the <a href="facilities.html">facilities directory</a>.
+        Their building assignments and capacities are fictional demonstration data.
       </p>
     </section>
 
@@ -112,16 +113,49 @@
 
         <p>
           <label for="facility">Facility (required)</label>
-          <select id="facility" name="facility" required>
+          <select id="facility" name="facility" required aria-describedby="facility-hint">
             <option value="">Please choose a facility</option>
-            <option value="LAB-101">Sample Computer Laboratory A (LAB-101) &mdash; 30 workstations</option>
-            <option value="LAB-102">Sample Computer Laboratory B (LAB-102) &mdash; 24 workstations</option>
-            <option value="LTH-201">Sample Lecture Hall 1 (LTH-201) &mdash; 120 seats</option>
-            <option value="LTH-202">Sample Lecture Hall 2 (LTH-202) &mdash; 80 seats</option>
-            <option value="STU-003">Sample Study Room 3 (STU-003) &mdash; 6 seats</option>
-            <option value="STU-004">Sample Study Room 4 (STU-004) &mdash; 8 seats</option>
-            <option value="MTR-005">Sample Meeting Room 5 (MTR-005) &mdash; 12 seats</option>
+            <optgroup label="Existing core facilities">
+              <option value="LAB-101">Sample Computer Laboratory A (LAB-101) &mdash; 30 workstations</option>
+              <option value="LAB-102">Sample Computer Laboratory B (LAB-102) &mdash; 24 workstations</option>
+              <option value="LTH-201">Sample Lecture Hall 1 (LTH-201) &mdash; 120 seats</option>
+              <option value="LTH-202">Sample Lecture Hall 2 (LTH-202) &mdash; 80 seats</option>
+              <option value="STU-003">Sample Study Room 3 (STU-003) &mdash; 6 seats</option>
+              <option value="STU-004">Sample Study Room 4 (STU-004) &mdash; 8 seats</option>
+              <option value="MTR-005">Sample Meeting Room 5 (MTR-005) &mdash; 12 seats</option>
+            </optgroup>
+            <optgroup label="Academic Block A">
+              <option value="ABA-101">Sample Classroom A1 (ABA-101) &mdash; capacity 45</option>
+              <option value="ABA-102">Sample Classroom A2 (ABA-102) &mdash; capacity 40</option>
+              <option value="ABA-203">Sample Computer Laboratory C (ABA-203) &mdash; capacity 28</option>
+              <option value="ABA-301">Sample Seminar Room A3 (ABA-301) &mdash; capacity 20</option>
+            </optgroup>
+            <optgroup label="Academic Block B">
+              <option value="ABB-101">Sample Classroom B1 (ABB-101) &mdash; capacity 50</option>
+              <option value="ABB-201">Sample Science Laboratory B2 (ABB-201) &mdash; capacity 24</option>
+            </optgroup>
+            <optgroup label="Central Academic Building">
+              <option value="CAB-104">Sample Classroom C1 (CAB-104) &mdash; capacity 48</option>
+              <option value="CAB-203">Sample Seminar Room C2 (CAB-203) &mdash; capacity 24</option>
+              <option value="CAB-001">Sample Examination Hall (CAB-001) &mdash; capacity 150</option>
+            </optgroup>
+            <optgroup label="Engineering Building">
+              <option value="ENG-203">Sample Electronics Laboratory (ENG-203) &mdash; capacity 20</option>
+              <option value="ENG-301">Sample Makerspace (ENG-301) &mdash; capacity 16</option>
+            </optgroup>
+            <optgroup label="Central Library">
+              <option value="LIB-101">Sample Group Study Room (LIB-101) &mdash; capacity 10</option>
+            </optgroup>
+            <optgroup label="Student Centre">
+              <option value="STC-AUD">Sample Auditorium (STC-AUD) &mdash; capacity 300</option>
+            </optgroup>
           </select>
+        </p>
+        <p id="facility-hint">
+          Scheduled academic classes take priority. This static prototype does not check timetable
+          conflicts, so a request may overlap with a timetabled class. The attendee field is capped
+          at 200 even where a sample space lists a larger capacity. All 20 options and their building
+          assignments are fictional demonstration data.
         </p>
 
         <p>
