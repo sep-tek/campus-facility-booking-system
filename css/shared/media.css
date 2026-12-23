@@ -1,0 +1,75 @@
+/* ==========================================================================
+   CampusReserve - shared media components
+   Responsive video, audio, captions, and external video embeds.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Media figures
+   -------------------------------------------------------------------------- */
+
+main > section > figure.media-figure {
+  margin-top: 1.2rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.media-figure video,
+.media-figure audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.media-figure video {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-secondary);
+}
+
+.media-figure--audio audio {
+  padding: 0.9rem 1rem;
+  accent-color: var(--accent);
+}
+
+.media-figure figcaption {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.media-figure figcaption a {
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive external embeds
+   -------------------------------------------------------------------------- */
+
+.media-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-secondary);
+}
+
+.media-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .media-figure--audio audio {
+    padding: 0.7rem;
+  }
+
+  .media-figure figcaption {
+    padding: 0.65rem 0.75rem;
+  }
+}

@@ -13,6 +13,37 @@
   -webkit-overflow-scrolling: touch;
 }
 
+/* --------------------------------------------------------------------------
+   Table-page section spacing
+   -------------------------------------------------------------------------- */
+
+body.page-availability main > section + section,
+body.page-reservations main > section + section {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   Demonstration-data notice
+   -------------------------------------------------------------------------- */
+
+.data-notice {
+  margin-top: 1.2rem;
+  padding: clamp(0.9rem, 2.4vw, 1.2rem) clamp(1rem, 2.6vw, 1.4rem);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--overlay);
+}
+
+.data-notice p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.data-notice strong {
+  color: var(--text);
+}
+
 table {
   width: 100%;
   min-width: 680px;
